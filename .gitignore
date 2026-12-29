@@ -1,0 +1,13 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local test artifacts
+artifacts/
+*.log
+
+# Release packages
+dist/
+*.zip

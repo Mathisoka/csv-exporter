@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CSV Exporter · Tests</title>
+  <style>
+    body { max-width: 900px; margin: 40px auto; padding: 0 20px; font: 14px/1.5 system-ui, sans-serif; color: #17231d; }
+    #summary { padding: 14px; border-radius: 8px; background: #eef3ef; font-weight: 700; }
+    #summary.pass { background: #e2f2e7; color: #176540; }
+    #summary.fail { background: #f8e5df; color: #93402b; }
+    li { margin: 8px 0; }
+    .pass { color: #176540; } .fail { color: #a43d28; }
+    pre { padding: 10px; overflow: auto; background: #f5f5f5; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>CSV Exporter — browser tests</h1>
+  <p>No packages or build step required. Serve the repository over HTTP and open this page.</p>
+  <div id="summary">Running…</div>
+  <ol id="results"></ol>
+  <script type="module" src="tests.js"></script>
+</body>
+</html>

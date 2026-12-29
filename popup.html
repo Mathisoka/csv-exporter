@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV Exporter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="brand">
+      <img src="icons/icon-48.png" alt="" width="36" height="36">
+      <div>
+        <h1>CSV Exporter</h1>
+        <p>Web data to a clean spreadsheet.</p>
+      </div>
+    </header>
+
+    <section id="scan-state" class="scan-state" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Scanning this page…</span>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <div class="detection-line">
+        <span id="kind-badge" class="badge">Table</span>
+        <span id="source-title" class="source-title"></span>
+      </div>
+      <div class="metrics">
+        <div><strong id="row-count">0</strong><span>rows here</span></div>
+        <div><strong id="column-count">0</strong><span>columns</span></div>
+        <div><strong id="next-count">—</strong><span>next page</span></div>
+      </div>
+      <p id="sample" class="sample"></p>
+    </section>
+
+    <section id="error-state" class="error-state" hidden role="alert">
+      <strong>Nothing exported yet</strong>
+      <p id="error-message"></p>
+      <button id="retry-button" class="button button-secondary" type="button">Try again</button>
+    </section>
+
+    <form id="export-form" class="export-form" hidden>
+      <label class="toggle-row">
+        <input id="follow-pagination" type="checkbox" checked>
+        <span><strong>Follow “next” pages</strong><small>Collect and combine matching rows automatically.</small></span>
+      </label>
+
+      <div id="page-limit-row" class="field-row">
+        <label for="max-pages">Page limit</label>
+        <input id="max-pages" type="number" min="1" max="200" value="20" required>
+      </div>
+
+      <details class="advanced">
+        <summary>CSV options</summary>
+        <div class="field-row">
+          <label for="separator">Delimiter</label>
+          <select id="separator">
+            <option value=",">Comma (,)</option>
+            <option value=";">Semicolon (;)</option>
+          </select>
+        </div>
+        <label class="check-row"><input id="deduplicate" type="checkbox" checked> Remove duplicate rows</label>
+        <label class="check-row"><input id="protect-formulas" type="checkbox" checked> Protect against spreadsheet formulas</label>
+      </details>
+
+      <p id="form-error" class="form-error" hidden role="alert"></p>
+      <button id="export-button" class="button button-primary" type="submit">Review &amp; export</button>
+    </form>
+
+    <footer>Local only · No account · No data leaves your browser</footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

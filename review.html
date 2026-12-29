@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review export · CSV Exporter</title>
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-48.png" alt="" width="40" height="40">
+      <div><strong>CSV Exporter</strong><span>Review your data before downloading</span></div>
+    </div>
+    <button id="new-export" class="button button-quiet" type="button">New export</button>
+  </header>
+
+  <main>
+    <section class="source-section">
+      <div>
+        <span id="status-badge" class="status status-running">Preparing</span>
+        <h1 id="source-title">Loading source…</h1>
+        <a id="source-url" class="source-url" target="_blank" rel="noreferrer"></a>
+      </div>
+      <button id="cancel-button" class="button button-danger" type="button" hidden>Cancel export</button>
+    </section>
+
+    <section class="metrics" aria-label="Export summary">
+      <div><strong id="row-count">0</strong><span>rows collected</span></div>
+      <div><strong id="column-count">0</strong><span>columns</span></div>
+      <div><strong id="page-count">0</strong><span>pages visited</span></div>
+      <div><strong id="duplicate-count">0</strong><span>duplicates removed</span></div>
+    </section>
+
+    <div id="progress" class="progress" hidden><span id="progress-bar"></span></div>
+    <p id="progress-label" class="progress-label" aria-live="polite"></p>
+    <div id="error" class="notice notice-error" hidden role="alert"></div>
+    <ul id="warnings" class="notice notice-warning" hidden></ul>
+
+    <div class="workspace">
+      <aside class="columns-panel">
+        <div class="panel-heading">
+          <h2>Columns</h2>
+          <button id="toggle-columns" class="text-button" type="button">Select none</button>
+        </div>
+        <p>Choose what appears in the file.</p>
+        <div id="column-list" class="column-list"></div>
+        <div class="export-actions">
+          <button id="download-button" class="button button-primary" type="button" disabled>Download CSV</button>
+          <button id="copy-button" class="button button-secondary" type="button" disabled>Copy for Sheets / Excel</button>
+        </div>
+        <p id="copy-status" class="copy-status" aria-live="polite"></p>
+      </aside>
+
+      <section class="preview-panel">
+        <div class="panel-heading">
+          <h2>Preview</h2>
+          <span id="preview-note"></span>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">⇩</div>
+          <h2>Collecting your data</h2>
+          <p>The preview will appear here. Keep this tab open while paginated pages are collected.</p>
+        </div>
+        <div id="table-wrap" class="table-wrap" hidden>
+          <table id="preview-table"><thead></thead><tbody></tbody></table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>Processed locally in your browser. No exported data is sent to a server.</footer>
+  <script type="module" src="review.js"></script>
+</body>
+</html>
