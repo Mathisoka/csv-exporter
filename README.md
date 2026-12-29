@@ -4,6 +4,12 @@ A dependency-free browser extension that turns HTML tables and repeating lists i
 
 **Everything runs locally. No account, no server, no tracking.**
 
+## Screenshots
+
+![Reviewing 40 rows collected across two pages](docs/screenshots/review-export.png)
+
+![CSV preview with six selectable columns](docs/screenshots/csv-preview.png)
+
 ## Demo scenario
 
 On [Books to Scrape](https://books.toscrape.com/), the extension detects 20 product cards per page and extracts:
