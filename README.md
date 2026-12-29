@@ -4,7 +4,7 @@ A dependency-free browser extension that turns HTML tables and repeating lists i
 
 **Everything runs locally. No account, no server, no tracking.**
 
-**[Download the latest release](https://github.com/Mathisoka/csv-exporter/releases/latest)**
+**[Download the latest release](https://github.com/Mathisoka/csv-exporter/releases/latest)** · **[Watch the 40-second demo](https://github.com/Mathisoka/csv-exporter/releases/download/v0.1.1/csv-exporter-demo.mp4)**
 
 ## Screenshots
 
